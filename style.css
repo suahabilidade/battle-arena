@@ -221,3 +221,69 @@ footer {
         max-width: 320px;
     }
 }
+
+/* JANELAS DE ACESSO */
+
+.modal-arena {
+    width: 90%;
+    max-width: 400px;
+    margin: auto;
+    padding: 35px 25px;
+    background: #1c1c1c;
+    color: white;
+    border: 1px solid #FF6A00;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.modal-arena::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.modal-arena h2 {
+    color: #FF6A00;
+    margin-bottom: 15px;
+}
+
+.modal-arena p {
+    color: #cccccc;
+    margin-bottom: 15px;
+}
+
+.modal-arena form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-arena input {
+    width: 100%;
+    padding: 14px;
+    background: #101010;
+    border: 1px solid #444444;
+    border-radius: 5px;
+    color: white;
+    outline: none;
+}
+
+.modal-arena input:focus {
+    border-color: #FF6A00;
+}
+
+.fechar-modal {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 15px;
+    padding: 8px 12px;
+}
+
+.aviso-modal {
+    margin-top: 20px;
+    color: #FF6A00 !important;
+    font-size: 12px;
+}
+
+.aviso-seguranca {
+    font-size: 11px;
+    color: #aaaaaa !important;
+}
