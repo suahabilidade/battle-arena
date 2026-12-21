@@ -1,0 +1,146 @@
+/* BATTLE ARENA - IDENTIDADE VISUAL */
+
+:root {
+    --laranja: #FF6A00;
+    --laranja-claro: #FF8C00;
+    --fundo: #101010;
+    --cartao: #1B1B1B;
+    --texto: #FFFFFF;
+    --cinza: #A0A0A0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* CABEÇALHO */
+
+header {
+    padding: 25px 20px;
+    border-bottom: 1px solid #333;
+    border-top: 4px solid var(--laranja);
+}
+
+header h1 {
+    color: var(--laranja);
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: var(--cinza);
+    font-size: 11px;
+    margin-top: 8px;
+    letter-spacing: 2px;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+main {
+    padding: 20px;
+    max-width: 700px;
+    margin: auto;
+}
+
+.apresentacao {
+    padding: 35px 10px;
+}
+
+.apresentacao h2 {
+    font-size: 29px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.apresentacao p {
+    color: var(--cinza);
+    line-height: 1.6;
+}
+
+/* COMPETIÇÕES */
+
+.competicoes {
+    margin-top: 20px;
+}
+
+.competicoes > h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.modo {
+    background: var(--cartao);
+    border: 1px solid #333;
+    border-left: 4px solid var(--laranja);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.modo h3 {
+    color: var(--laranja);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.modo p {
+    color: var(--cinza);
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* BOTÕES */
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    background: var(--laranja);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    background: var(--laranja-claro);
+    transform: scale(0.98);
+}
+
+/* RODAPÉ */
+
+footer {
+    border-top: 1px solid #333;
+    padding: 25px 15px;
+    text-align: center;
+    color: var(--cinza);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* TELAS MAIORES */
+
+@media (min-width: 600px) {
+    header {
+        padding: 30px;
+    }
+
+    main {
+        padding: 35px;
+    }
+
+    .apresentacao h2 {
+        font-size: 38px;
+    }
+}
