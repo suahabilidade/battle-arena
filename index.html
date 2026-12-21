@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Battle Arena</title>
+    <title>BATTLE-ARENA | Competições</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,36 +13,86 @@
 <body>
 
     <header>
-        <h1>BATTLE ARENA</h1>
-        <p>COMPETIÇÃO • ESTRATÉGIA • VITÓRIA</p>
+
+        <div class="logo">
+            <h1>BATTLE-<span>ARENA</span></h1>
+            <p>COMPETIÇÃO • ESTRATÉGIA • VITÓRIA</p>
+        </div>
+
+        <nav>
+            <a href="#inicio">INÍCIO</a>
+            <a href="#campeonatos">CAMPEONATOS</a>
+            <a href="#ranking">RANKING</a>
+            <a href="#sobre">SOBRE</a>
+        </nav>
+
+        <div class="acesso">
+            <button class="entrar">ENTRAR</button>
+            <button class="criar-conta">CRIAR CONTA</button>
+        </div>
+
     </header>
 
     <main>
-        <section class="apresentacao">
-            <h2>Sua próxima vitória começa aqui.</h2>
-            <p>Entre na arena e mostre sua habilidade.</p>
+
+        <section class="apresentacao" id="inicio">
+
+            <h2>SUA HABILIDADE.<br>
+            <span>SUA VITÓRIA.</span></h2>
+
+            <p>
+                Entre na arena e mostre que você tem habilidade
+                para vencer grandes competições.
+            </p>
+
         </section>
 
-        <section class="competicoes">
-            <h2>Escolha sua modalidade</h2>
+        <section class="competicoes" id="campeonatos">
+
+            <h2>CAMPEONATOS</h2>
+
+            <p>Escolha sua modalidade e prepare-se para competir.</p>
 
             <div class="modo">
+
                 <h3>SOLO</h3>
+
                 <p>100 jogadores. Apenas um vencedor.</p>
-                <button>ENTRAR NO SOLO</button>
+
+                <button>VER CAMPEONATO</button>
+
             </div>
 
             <div class="modo">
+
                 <h3>SQUAD</h3>
+
                 <p>25 equipes. 4 jogadores por equipe.</p>
-                <button>ENTRAR NO SQUAD</button>
+
+                <button>VER CAMPEONATO</button>
+
             </div>
+
         </section>
+
+        <section id="ranking">
+            <h2>RANKING</h2>
+            <p>Em breve: classificação dos melhores jogadores.</p>
+        </section>
+
+        <section id="sobre">
+            <h2>SOBRE A BATTLE-ARENA</h2>
+            <p>Uma plataforma dedicada às competições multiplayer
+            baseadas na habilidade dos jogadores.</p>
+        </section>
+
     </main>
 
     <footer>
-        <p> BATTLE ARENA © 2026 </p>
-        <p>Protótipo em desenvolvimento.</p>
+
+        <p>BATTLE-ARENA © 2026</p>
+        <p>Competição baseada em habilidade.</p>
+
     </footer>
 
     <script src="script.js"></script>
