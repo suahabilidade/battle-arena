@@ -1,15 +1,45 @@
 
-// BATTLE-ARENA
-// Interações iniciais da plataforma
+// ======================================
+// BATTLE-ARENA | SISTEMA DE CONTAS
+// ======================================
 
-document.addEventListener("DOMContentLoaded", function () {
+// CONEXÃO COM SUPABASE
+const SUPABASE_URL = "https://fosldyugmietdogaypyx.supabase.co";
 
-    // Criar janela de acesso
+const SUPABASE_KEY = "sb_publishable_5gkxiwcADGOIKDSKrGcRpw_lUJnhqqP";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// ELEMENTOS DA PLATAFORMA
+document.addEventListener("DOMContentLoaded", async function () {
+
     const modal = document.createElement("dialog");
     modal.className = "modal-arena";
-
     document.body.appendChild(modal);
 
+    // MOSTRAR MENSAGENS
+    function mensagem(texto, erro = false) {
+        let aviso = modal.querySelector(".mensagem-arena");
+
+        if (!aviso) {
+            aviso = document.createElement("p");
+            aviso.className = "mensagem-arena";
+            modal.appendChild(aviso);
+        }
+
+        aviso.textContent = texto;
+        aviso.style.color = erro ? "#ff5555" : "#FF6A00";
+    }
+
+    // FECHAR JANELA
+    function fecharModal() {
+        modal.close();
+    }
+
+    // ABRIR JANELAS
     function abrirModal(tipo) {
 
         let conteudo = "";
@@ -19,10 +49,26 @@ document.addEventListener("DOMContentLoaded", function () {
                 <h2>ENTRAR NA ARENA</h2>
                 <p>Acesse sua conta de jogador.</p>
 
-                <form id="form-acesso">
-                    <input type="email" placeholder="E-mail" required>
-                    <input type="password" placeholder="Senha" required>
+                <form id="form-login">
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="E-mail"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Senha"
+                        autocomplete="current-password"
+                        required
+                    >
+
                     <button type="submit">ENTRAR</button>
+
                 </form>
             `;
         }
@@ -32,11 +78,36 @@ document.addEventListener("DOMContentLoaded", function () {
                 <h2>CRIAR CONTA</h2>
                 <p>Prepare-se para entrar na competição.</p>
 
-                <form id="form-acesso">
-                    <input type="text" placeholder="Nome de jogador" required>
-                    <input type="email" placeholder="E-mail" required>
-                    <input type="password" placeholder="Criar senha" required>
+                <form id="form-cadastro">
+
+                    <input
+                        type="text"
+                        id="nickname"
+                        placeholder="Nome de jogador"
+                        minlength="3"
+                        maxlength="20"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="E-mail"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Criar senha (mínimo 6 caracteres)"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required
+                    >
+
                     <button type="submit">CRIAR CONTA</button>
+
                 </form>
             `;
         }
@@ -61,13 +132,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         modal.innerHTML = `
             <button class="fechar-modal" type="button">✕</button>
+
             ${conteudo}
+
+            <p class="mensagem-arena"></p>
+
             <p class="aviso-modal">
-                Protótipo em desenvolvimento.
-            </p>
-            <p class="aviso-seguranca">
-                Não informe senhas reais. O sistema de contas
-                ainda não está conectado.
+                BATTLE-ARENA • COMPETIÇÃO E HABILIDADE
             </p>
         `;
 
@@ -76,62 +147,284 @@ document.addEventListener("DOMContentLoaded", function () {
         modal.querySelector(".fechar-modal")
             .addEventListener("click", fecharModal);
 
-        const formulario = modal.querySelector("#form-acesso");
+        // FORMULÁRIO DE CADASTRO
+        const formularioCadastro =
+            modal.querySelector("#form-cadastro");
 
-        if (formulario) {
-            formulario.addEventListener("submit", function(evento) {
-                evento.preventDefault();
+        if (formularioCadastro) {
+            formularioCadastro.addEventListener(
+                "submit",
+                async function (evento) {
 
-                alert(
-                    "Tela demonstrativa!\n\n" +
-                    "O cadastro e o login serão ativados " +
-                    "quando conectarmos o sistema de contas."
-                );
-            });
+                    evento.preventDefault();
+
+                    const botao = formularioCadastro.querySelector("button");
+                    botao.disabled = true;
+                    botao.textContent = "CRIANDO CONTA...";
+
+                    const nickname = document
+                        .getElementById("nickname")
+                        .value.trim();
+
+                    const email = document
+                        .getElementById("email")
+                        .value.trim();
+
+                    const senha = document
+                        .getElementById("senha")
+                        .value;
+
+                    if (nickname.length < 3 || nickname.length > 20) {
+                        mensagem(
+                            "O apelido precisa ter entre 3 e 20 caracteres.",
+                            true
+                        );
+
+                        botao.disabled = false;
+                        botao.textContent = "CRIAR CONTA";
+                        return;
+                    }
+
+                    if (senha.length < 6) {
+                        mensagem(
+                            "A senha precisa ter pelo menos 6 caracteres.",
+                            true
+                        );
+
+                        botao.disabled = false;
+                        botao.textContent = "CRIAR CONTA";
+                        return;
+                    }
+
+                    const { data, error } =
+                        await supabaseClient.auth.signUp({
+
+                            email: email,
+                            password: senha,
+
+                            options: {
+                                data: {
+                                    nickname: nickname
+                                }
+                            }
+
+                        });
+
+                    if (error) {
+
+                        mensagem(
+                            "Erro no cadastro: " + error.message,
+                            true
+                        );
+
+                    } else if (data.session) {
+
+                        mensagem(
+                            "Conta criada! Bem-vindo à BATTLE-ARENA."
+                        );
+
+                        setTimeout(fecharModal, 2000);
+
+                        atualizarAcesso();
+
+                    } else {
+
+                        mensagem(
+                            "Cadastro iniciado! Verifique seu e-mail para confirmar a conta."
+                        );
+
+                    }
+
+                    botao.disabled = false;
+                    botao.textContent = "CRIAR CONTA";
+
+                }
+            );
+        }
+
+        // FORMULÁRIO DE LOGIN
+        const formularioLogin =
+            modal.querySelector("#form-login");
+
+        if (formularioLogin) {
+
+            formularioLogin.addEventListener(
+                "submit",
+                async function (evento) {
+
+                    evento.preventDefault();
+
+                    const botao = formularioLogin.querySelector("button");
+                    botao.disabled = true;
+                    botao.textContent = "ENTRANDO...";
+
+                    const email = document
+                        .getElementById("email")
+                        .value.trim();
+
+                    const senha = document
+                        .getElementById("senha")
+                        .value;
+
+                    const { data, error } =
+                        await supabaseClient.auth.signInWithPassword({
+
+                            email: email,
+                            password: senha
+
+                        });
+
+                    if (error) {
+
+                        mensagem(
+                            "Não foi possível entrar: " + error.message,
+                            true
+                        );
+
+                    } else {
+
+                        mensagem(
+                            "Bem-vindo de volta à arena!"
+                        );
+
+                        atualizarAcesso();
+
+                        setTimeout(fecharModal, 1500);
+
+                    }
+
+                    botao.disabled = false;
+                    botao.textContent = "ENTRAR";
+
+                }
+            );
         }
     }
 
-    function fecharModal() {
-        modal.close();
+    // ATUALIZAR BOTÕES DE ACESSO
+    async function atualizarAcesso() {
+
+        const { data } =
+            await supabaseClient.auth.getSession();
+
+        const sessao = data.session;
+
+        const areaAcesso = document.querySelector(".acesso");
+
+        if (!areaAcesso) return;
+
+        if (sessao) {
+
+            areaAcesso.innerHTML = `
+                <button class="minha-conta">
+                    MINHA CONTA
+                </button>
+
+                <button class="sair-conta criar-conta">
+                    SAIR
+                </button>
+            `;
+
+            areaAcesso.querySelector(".minha-conta")
+                .addEventListener("click", async function () {
+
+                    const { data: perfil } =
+                        await supabaseClient
+                            .from("players")
+                            .select("nickname")
+                            .eq("user_id", sessao.user.id)
+                            .maybeSingle();
+
+                    alert(
+                        "BATTLE-ARENA\n\nJogador: " +
+                        (perfil?.nickname || "Perfil em preparação")
+                    );
+
+                });
+
+            areaAcesso.querySelector(".sair-conta")
+                .addEventListener("click", async function () {
+
+                    const { error } =
+                        await supabaseClient.auth.signOut();
+
+                    if (error) {
+                        alert("Erro ao sair: " + error.message);
+                        return;
+                    }
+
+                    atualizarAcesso();
+
+                });
+
+        } else {
+
+            areaAcesso.innerHTML = `
+                <button class="entrar">ENTRAR</button>
+                <button class="criar-conta">CRIAR CONTA</button>
+            `;
+
+            areaAcesso.querySelector(".entrar")
+                .addEventListener("click", function () {
+                    abrirModal("entrar");
+                });
+
+            areaAcesso.querySelector(".criar-conta")
+                .addEventListener("click", function () {
+                    abrirModal("cadastro");
+                });
+
+        }
     }
 
-    // Botão ENTRAR
+    // BOTÕES INICIAIS
     document.querySelector(".entrar")
-        .addEventListener("click", function() {
+        ?.addEventListener("click", function () {
             abrirModal("entrar");
         });
 
-    // Botão CRIAR CONTA
     document.querySelector(".criar-conta")
-        .addEventListener("click", function() {
+        ?.addEventListener("click", function () {
             abrirModal("cadastro");
         });
 
-    // Campeonatos
-    document.querySelectorAll(".modo").forEach(function(modo) {
+    // CAMPEONATOS
+    document.querySelectorAll(".modo").forEach(function (modo) {
 
-        modo.querySelector("button").addEventListener("click", function() {
+        modo.querySelector("button")
+            .addEventListener("click", function () {
 
-            const nome = modo.querySelector("h3")
-                .textContent.trim().toUpperCase();
+                const nome = modo.querySelector("h3")
+                    .textContent.trim().toLowerCase();
 
-            if (nome === "SOLO") {
-                abrirModal("solo");
-            }
+                if (nome === "solo") {
+                    abrirModal("solo");
+                }
 
-            if (nome === "SQUAD") {
-                abrirModal("squad");
-            }
+                if (nome === "squad") {
+                    abrirModal("squad");
+                }
 
-        });
+            });
 
     });
 
-    // Fechar clicando fora da janela
-    modal.addEventListener("click", function(evento) {
+    // FECHAR CLICANDO FORA
+    modal.addEventListener("click", function (evento) {
+
         if (evento.target === modal) {
             fecharModal();
         }
+
     });
+
+    // VERIFICAR SESSÃO AO ABRIR O SITE
+    await atualizarAcesso();
+
+    supabaseClient.auth.onAuthStateChange(
+        function () {
+            atualizarAcesso();
+        }
+    );
 
 });
