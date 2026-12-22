@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     // ABRIR JANELAS
-    function abrirModal(tipo) {
+    async function abrirModal(tipo) {
 
         let conteudo = "";
 
@@ -129,7 +129,26 @@ document.addEventListener("DOMContentLoaded", async function () {
                 <p>Formato e regras em desenvolvimento.</p>
             `;
         }
+if (tipo === "perfil") {
+    conteudo = `
+        <h2>PERFIL DO JOGADOR</h2>
 
+        <p>Bem-vindo à sua área de jogador.</p>
+
+        <div class="perfil-info">
+
+            <p>JOGADOR:</p>
+            <strong id="perfil-nickname">Carregando...</strong>
+
+            <p>ID DO JOGADOR:</p>
+            <strong id="perfil-id">Carregando...</strong>
+
+            <p>DATA DE CADASTRO:</p>
+            <strong id="perfil-data">Carregando...</strong>
+
+        </div>
+    `;
+}
         modal.innerHTML = `
             <button class="fechar-modal" type="button">✕</button>
 
@@ -143,6 +162,41 @@ document.addEventListener("DOMContentLoaded", async function () {
         `;
 
         modal.showModal();
+        // CARREGAR DADOS DO PERFIL
+if (tipo === "perfil") {
+
+    const { data: resultado } =
+        await supabaseClient.auth.getUser();
+
+    const usuario = resultado.user;
+
+    if (usuario) {
+
+        document.getElementById("perfil-id").textContent =
+            usuario.id;
+
+        const { data: perfil, error } =
+            await supabaseClient
+                .from("players")
+                .select("nickname, created_at")
+                .eq("user_id", usuario.id)
+                .maybeSingle();
+
+        if (error) {
+            document.getElementById("perfil-nickname")
+                .textContent = "Erro ao carregar";
+            return;
+        }
+
+        document.getElementById("perfil-nickname")
+            .textContent = perfil?.nickname || "Não encontrado";
+
+        document.getElementById("perfil-data")
+            .textContent = perfil?.created_at
+                ? new Date(perfil.created_at).toLocaleDateString("pt-BR")
+                : "Não disponível";
+    }
+}
 
         modal.querySelector(".fechar-modal")
             .addEventListener("click", fecharModal);
