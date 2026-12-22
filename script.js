@@ -380,21 +380,9 @@ if (tipo === "perfil") {
             `;
 
             areaAcesso.querySelector(".minha-conta")
-                .addEventListener("click", async function () {
-
-                    const { data: perfil } =
-                        await supabaseClient
-                            .from("players")
-                            .select("nickname")
-                            .eq("user_id", sessao.user.id)
-                            .maybeSingle();
-
-                    alert(
-                        "BATTLE-ARENA\n\nJogador: " +
-                        (perfil?.nickname || "Perfil em preparação")
-                    );
-
-                });
+    .addEventListener("click", function () {
+        abrirModal("perfil");
+    });
 
             areaAcesso.querySelector(".sair-conta")
                 .addEventListener("click", async function () {
