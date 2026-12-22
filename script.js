@@ -183,9 +183,15 @@ if (tipo === "perfil") {
                 .maybeSingle();
 
         if (error) {
-            document.getElementById("perfil-nickname")
-                .textContent = "Erro ao carregar";
-            return;
+    console.error("ERRO DO PERFIL:", error);
+
+    document.getElementById("perfil-nickname")
+        .textContent = "Erro: " + error.message;
+
+    document.getElementById("perfil-data")
+        .textContent = "Falha na consulta";
+
+    return;
         }
 
         document.getElementById("perfil-nickname")
